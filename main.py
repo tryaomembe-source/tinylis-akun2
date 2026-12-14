@@ -1,12 +1,8 @@
-from bisect import*
-from glob import glob
-b=glob('/input/*.in')[0]
-a=list(map(int,open(b).read().split()));i=1;j=[]
-for _ in[0]*a[0]:
- t=[];n=a[i];i+=1
- for v in a[i:i+n]:
-  p=bisect_left(t,v)
-  try:t[p]=v
-  except:t+=v,
- i+=n;j+=len(t),
-open('/output/'+b[7:-3]+'.out','w').write('\n'.join(map(str,j)))
+import bisect,os
+f=os.listdir('/input')[0]
+d=map(int,open('/input/'+f).read().split())
+for _ in[0]*next(d):
+ t=[]
+ for x in[next(d)for _ in[0]*next(d)]:
+  i=bisect.bisect_left(t,x);t[i:i+1]=x,
+ print(len(t),file=open('/output/'+f[:-3]+'.out','a'))
